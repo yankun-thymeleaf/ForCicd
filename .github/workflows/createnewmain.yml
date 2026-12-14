@@ -2,7 +2,9 @@ name: this is sample of my actions
 run-name: run for mya actions
 on: [push]
 jobs:
-    Explore-GitHub-Actions:
+jobs:
+  Explore-GitHub-Actions:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "输出 helloword."
+      - run: echo "输出 hello step."
+      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
