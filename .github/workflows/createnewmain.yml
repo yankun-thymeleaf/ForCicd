@@ -2,7 +2,6 @@ name: this is sample of my actions
 run-name: run for mya actions
 on: [push]
 jobs:
-jobs:
   Explore-GitHub-Actions:
     runs-on: ubuntu-latest
     steps:
