@@ -1,1 +1,3 @@
-
+name: this is sample of my actions
+run-name: run for mya actions
+on: [push]
