@@ -1,0 +1,8 @@
+name: sbom project workArea
+run-name: sbom project workArea
+on: [push]
+jobs:
+    Explore-GitHub-Actions:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "this"
