@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh" xmlns:th="http://www.thymeleaf.org" xmlns:shiro="http://www.pollix.at/thymeleaf/shiro">
+<head>
+	<th:block th:include="include :: header('更新履历检索')" />
+</head>
+<body class="gray-bg">
+	<div class="container-div">
+		<div class="row">
+			<div class="col-sm-12 search-collapse">
+				<form id="machinehis-form">
+					<div class="select-list">
+						<ul>
+							<li>
+								<label>查询机号：</label><input type="text" id="txtMachineNo" name="txtMachineNo" placeholder="搜索"/>
+							</li>
+							<li>
+								<label>机型选择：</label><input type="text" id="txtMachineType" name="txtMachineType"  autocomplete="off" list="dlMachineTypes" onkeyup="chksearch()" placeholder="搜索"/>
+								<datalist id = "dlMachineTypes"></datalist>
+							</li>
+							<li>
+								<label>一级部位：</label><select class="selectpicker" data-live-search="true" id="tocParentEntityCode" name="tocParentEntityCode" >
+									<option value=""></option>
+								</select>
+							</li>
+							<li>
+								<label>零件型号：</label><input type="text" id="partCode" name="partCode"  placeholder="搜索"/>
+							</li>
+							<li class="select-time">
+								<label>更新时间：</label>
+								<input type="text" class="time-input" id="startTime" placeholder="开始时间" name="params[beginTime]" th:value="${@machinehis.getInitDate().initFDate}"/>
+								<span>-</span>
+								<input type="text" class="time-input" id="endTime" placeholder="结束时间" name="params[endTime]" th:value="${@machinehis.getInitDate().initEDate}"/>
+							</li>
+							<li>
+								<a class="btn btn-primary btn-rounded btn-sm" onclick="posiSearch()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+								<a class="btn btn-warning btn-rounded btn-sm" onclick="reset()"><i class="fa fa-refresh"></i>&nbsp;重置</a>
+							</li>
+							<li style="color: #ed5565;">
+								&nbsp;&nbsp;&nbsp;&nbsp;※注：1. [更新时间]的选择区间为1个月<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								&nbsp;&nbsp;&nbsp;&nbsp;2. 检索结果显示上限为5000件！
+							</li>
+						</ul>
+					</div>
+					<input type="hidden" name="tocTitLeModel" id="tocTitLeModel"><!-- 隐藏变量_保存检索用选中的机型 -->
+				</form>
+			</div>
+			
+			<div class="btn-group-sm" id="toolbar" role="group">
+	            <a class="btn btn-warning" onclick="$.table.exportExcel()" shiro:hasPermission="partbook:machinehis:export">
+		            <i class="fa fa-download"></i> 导出
+		        </a>
+	        </div>
+        
+	        <div class="col-sm-12 select-table table-striped">
+			    <table id="bootstrap-table"></table>
+			</div>
+		</div>
+	</div>
+	
+	<th:block th:include="include :: footer" />
+	<script th:inline="javascript">
+		//初期化取得所有的机型(于零件查询同功能)
+		var this_MachineTypeDatas = [[${@machinetype.selectMachineTypesnocsvisnew()}]];
+	</script>
+	<script th:src="@{/sbom/js/partbook/machinehis.js}"></script>
+</body>
+</html>
