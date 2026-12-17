@@ -12,6 +12,15 @@
 <ul>
     <li th:each="item : ${items}" th:text="${item}"></li>
 </ul>
+<ul>
+    <a th:href="@{/HelloDemo/search(column='login_name', tableName='sys_user')}">检索用户表</a>
+</ul>
+
+<form th:action="@{/HelloDemo/submit}" th:object="${machineHis}" method="post">
+    <input type="text" name="column" value="dept_name" placeholder="项目名" /><br/>
+    <input type="text" name="tableName" value="sys_dept" placeholder="表名" /><br/>
+    <button type="submit">检索</button>
+</form>
 <p th:text="'Current Year: ' + ${#dates.format(#dates.createNow(), 'yyyy')}"></p>
 </body>
 </html>

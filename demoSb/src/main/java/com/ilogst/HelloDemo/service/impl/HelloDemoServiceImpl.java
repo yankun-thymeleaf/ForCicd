@@ -67,21 +67,28 @@ public class HelloDemoServiceImpl implements IHelloDemoService {
 
 		//ysqlconnection mysqlConnection = new MysqlConnection();
 		List<MachineHis> retList = new ArrayList<>();
-		String sql = "SELECT login_name as name from mysql.sys_user su";
+		String column = condition.getColumn();
+		String tableName = condition.getTableName();
+		String sql = "SELECT " + column + " from " + tableName;
+
+		System.out.println("sql:" + sql);
 
 		try {
 			conn = getConnect();
 			//Statement stmt = conn.createStatement();
             ResultSet rs = conn.createStatement().executeQuery(sql);
+			StringBuilder unames = new StringBuilder();
 
 			while (rs.next()) {
 				//return helloDemoMapper.selectTocHis(condition);
-				MachineHis machineHis = new MachineHis();
-				machineHis.setTocPackageNo(rs.getString("name"));
-				retList.add(machineHis);
+				unames.append(rs.getString("name")).append(", ");;
 			}
 
-        } catch (SQLException e) {
+			MachineHis machineHis = new MachineHis();
+			machineHis.setColumn(unames.toString());
+			retList.add(machineHis);
+
+		} catch (SQLException e) {
 			return retList;
         }
 

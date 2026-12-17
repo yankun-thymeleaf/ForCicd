@@ -21,6 +21,26 @@ public class MachineHis {
     /** 请求参数 */
     private Map<String, Object> params;
 
+    public String getColumn() {
+        return column;
+    }
+
+    public void setColumn(String column) {
+        this.column = column;
+    }
+
+    public String getTableName() {
+        return tableName;
+    }
+
+    public void setTableName(String tableName) {
+        this.tableName = tableName;
+    }
+
+    private String column;
+
+	private String tableName;
+
 
 	/**
 	 * @return tocPackageNo
